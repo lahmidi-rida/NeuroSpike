@@ -1,6 +1,14 @@
 # NeuroSpike
 
-Explore how spiking neural networks process handwritten digits. Inspect individual neurons during a recorded simulation, compare paired ANN and SNN runs, and test how early decisions change under noisy input.
+[![Verify NeuroSpike](https://github.com/PLayboicarti-commits/NeuroSpike/actions/workflows/verify.yml/badge.svg)](https://github.com/PLayboicarti-commits/NeuroSpike/actions/workflows/verify.yml)
+
+**How early can a spiking classifier decide?** On clean Digits images, a two-step confidence rule reduced the simulated steps needed by 73.1% with a 0.22 percentage-point drop in accuracy. At 25% noise, the drop grew to 2.94 points.
+
+![Recorded LIF spikes at frame 57 and test accuracy for each of five paired MNIST seeds](overview.svg)
+
+*Left — Filled neurons fired at step 57 of a 100-step LIF simulation. Right — Open circles mark ANN scores and diamonds mark SNN scores. Each column uses the same seed for both models. These panels show separate experiments.*
+
+## Try the recorded experiments
 
 **Open the web app** by cloning or extracting the repository and opening [index.html](index.html) in a browser. The preview reads 11 saved experiments locally. No Python or Node installation is needed for replay.
 
@@ -30,6 +38,19 @@ A separate experiment on scikit-learn Digits uses a 192-neuron random projection
 The replay computes all 24 steps. Step counts estimate how much activity a stopping policy could avoid. Hardware power and latency savings remain unmeasured. Intervals reflect variation over five seeds on one split.
 
 [Seed results](results.csv) · [21,600 individual predictions](predictions.csv) · [Experiment code](benchmark.py)
+
+## Project map
+
+| Component | Start here | What to inspect |
+| --- | --- | --- |
+| Web interface | [App.tsx](App.tsx) · [OverviewPage.tsx](OverviewPage.tsx) | Navigation, timeline and paired results |
+| Neuron dynamics | [simulation.py](simulation.py) · [Simulator.tsx](Simulator.tsx) | Membrane dynamics, plasticity and trace inspection |
+| Learning | [models.py](models.py) · [training.py](training.py) | Surrogate gradients, evaluation and latency measurements |
+| Local engine | [api.py](api.py) · [store.py](store.py) | Job submission, WebSocket events and SQLite persistence |
+| Research | [benchmark.py](benchmark.py) · [experiments.py](experiments.py) | Confidence calibration, sweeps and paired estimates |
+| Verification | [Workflow](.github/workflows/verify.yml) · [Study tests](test_lab.py) | CPU training, build checks and replay of all predictions |
+
+The recorded preview reads [recordings.js](recordings.js) without contacting a server. Run `python figure.py` to redraw the figure above from that archive.
 
 ## Local training
 

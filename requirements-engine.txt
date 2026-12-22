@@ -1,4 +1,4 @@
-# Install matching torch and torchvision wheels first (see setup.bat).
+# Install matching torch and torchvision wheels first (see README.md).
 snnTorch==0.9.4
 numpy==1.26.4
 scipy==1.13.1
@@ -11,3 +11,4 @@ matplotlib==3.9.4
 psutil==6.1.1
 httpx==0.28.1
 pytest==8.3.5
+
