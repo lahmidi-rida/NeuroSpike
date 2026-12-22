@@ -1,0 +1,252 @@
+/* Graphite surfaces keep cyan and violet reserved for actions and measured series. */
+:root {
+  --bg: #090a0d;
+  --panel: #101115;
+  --border: #32353d;
+  --muted: #adb1bb;
+  --cyan: #68e5ed;
+  color: #f5f6f9;
+  background: var(--bg);
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sidebar,
+.topbar {
+  background: #0c0d11;
+  border-color: #2b2e35;
+}
+.brand {
+  gap: 12px;
+  padding: 4px 10px 36px;
+}
+.brandmark {
+  width: 34px;
+  height: 34px;
+}
+.brand b,
+.brand b span {
+  color: #fff;
+  font-size: 23px;
+  letter-spacing: -0.95px;
+  font-weight: 700;
+}
+.nav-label {
+  font-size: 11px;
+  color: #afb4c0;
+  letter-spacing: 1.85px;
+}
+.nav-item {
+  font-size: 14px;
+  color: #dadce2;
+  border-radius: 5px;
+  gap: 15px;
+}
+.nav-item svg,
+.instrumentTitle svg {
+  stroke-width: 1.55;
+  color: inherit;
+}
+.nav-item:hover,
+.nav-item.selected,
+.nav-item.selected:hover {
+  color: white;
+  background: #202126;
+}
+.nav-item.selected i {
+  display: block;
+  left: 0;
+  right: auto;
+  width: 3px;
+  height: 100%;
+  background: var(--cyan);
+}
+.sys-card,
+.stat,
+.panel,
+.instrument,
+.btn.secondary,
+.readout {
+  background: #101115;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: none;
+}
+.sys-card {
+  background: transparent;
+}
+.page-heading h1 {
+  font-size: clamp(26px, 2.25vw, 34px);
+  font-weight: 650;
+  letter-spacing: -1.15px;
+  color: white;
+}
+.page-heading p,
+.panel-head p,
+.instrument > p,
+.breadcrumb {
+  font-size: 14px;
+  color: #bdc1cb;
+}
+.btn.primary,
+.btn.secondary {
+  border-radius: 6px;
+  font-size: 14px;
+}
+.instrument {
+  padding: 16px 0 0;
+}
+.instrumentTitle,
+.instrument > p {
+  padding-inline: 20px;
+}
+.instrumentTitle,
+.panel h3 {
+  font-size: 18px;
+  letter-spacing: -0.38px;
+  font-weight: 600;
+}
+.instrument .instrumentTitle svg:first-child {
+  color: #d8dbe3;
+  margin: 0;
+}
+.instrumentTitle:hover {
+  color: var(--cyan);
+}
+.instrument > p {
+  margin: 4px 0 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #30323a;
+}
+.instrument > .btn {
+  margin: 18px;
+  align-self: start;
+}
+.scope,
+.network-svg,
+.scope .network-svg {
+  background: #0d0e12;
+  margin: 0;
+}
+.scope {
+  padding: 6px 10px 0;
+}
+.transport,
+.scope-summary,
+.means {
+  margin-inline: 20px;
+}
+.transport {
+  height: 52px;
+}
+.transport button {
+  border-radius: 5px;
+  background: #2b2e35;
+  color: white;
+  padding: 6px 10px;
+}
+.transport button:hover {
+  background: #39434a;
+}
+.scope-summary {
+  font-size: 13px;
+  min-height: 43px;
+  color: #c5c8d1;
+}
+.means {
+  padding-top: 18px;
+}
+.means span {
+  font-size: 14px;
+}
+.means strong {
+  letter-spacing: -0.7px;
+}
+.comparison .plot {
+  margin-inline: 10px;
+}
+.recent {
+  padding-top: 16px;
+}
+.recent .panel-head {
+  margin-bottom: 13px;
+}
+th,
+td {
+  background: transparent;
+  border-color: #2a2d34;
+  color: #e1e3ea;
+  font-size: 14px;
+}
+th {
+  font-size: 12px;
+  color: #b8bdc9;
+  border-block: 1px solid var(--border);
+}
+.mono,
+.transport code,
+.scope-summary b {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+}
+.status.completed {
+  background: none;
+  padding: 0;
+  color: #e1e4ea;
+  font-size: 13px;
+  font-weight: 400;
+}
+.status.completed i,
+.dot.on {
+  box-shadow: none;
+  background: #57de9a;
+}
+.text-button {
+  font-size: 14px;
+}
+select,
+input:not([type="range"]):not([type="checkbox"]),
+textarea {
+  background: #0b0c10;
+  border-color: #383b44;
+}
+@media (max-width: 1180px) {
+  .nav-item {
+    gap: 9px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 620px) {
+  .scope {
+    padding: 0;
+  }
+  .scope-summary,
+  .transport,
+  .means {
+    margin-inline: 12px;
+  }
+  .scope-summary,
+  .status.completed,
+  .transport code {
+    font-size: 12px;
+  }
+  .instrumentTitle,
+  .instrument > p {
+    padding-inline: 14px;
+  }
+  .recent td,
+  .recent th {
+    padding-inline: 6px;
+  }
+  .instrument > p {
+    font-size: 13px;
+  }
+  .recent .panel-head {
+    padding: 0 12px;
+  }
+  .recent h3 {
+    font-size: 16px;
+  }
+  .text-button {
+    font-size: 13px;
+  }
+}

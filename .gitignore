@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+.build/
+__pycache__/
+*.pyc
+data/
+.env
+*.pt
+*.sqlite3*

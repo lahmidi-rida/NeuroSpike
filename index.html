@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroSpike — Neuromorphic Research</title>
+<link rel="icon" href="./neurospike.svg">
+<link rel="stylesheet" href="./app.min.css">
+<style>
+#study{background:#090a0d;color:white;border:1px solid #383b44;padding:0;width:min(1140px,96vw);border-radius:10px}
+#study::backdrop{background:#000b}
+#study iframe{width:100%;height:76vh;border:0;display:block}
+#study form{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #32353d}
+#study button{color:#68e5ed}
+body.preview a[href*="/checkpoint/"],body.preview a[href*="replication-checkpoint"]{display:none}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<dialog id="study"><form method="dialog">Early exit study<button>Close ×</button></form><iframe loading="lazy" title="Early exit benchmark" src="./study.html"></iframe></dialog>
+<script src="./recordings.js"></script>
+<script src="./preview.js"></script>
+<script defer src="./app.min.js"></script>
+</body></html>
